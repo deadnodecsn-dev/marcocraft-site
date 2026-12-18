@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Silkscreen&display=swap">
 <style>
-:root{color-scheme:dark;--rail:#1e1f22;--side:#2b2d31;--main:#313338;--card:#2b2d31;--line:#3f4147;--ink:#e8e9ec;--mute:#a3a6ad;--or:#F3A53D;--ord:#d6861c;--go:#23a55a;--bad:#f23f43}
+:root{color-scheme:dark;--rail:#0d0e16;--side:#13141f;--main:#171826;--card:rgba(30,32,48,.78);--line:#2c2f45;--ink:#e8e9ec;--mute:#a3a6ad;--or:#F3A53D;--ord:#d6861c;--go:#23a55a;--bad:#f23f43}
 
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--main);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(1100px 520px at 72% -8%,rgba(243,165,61,.16),transparent 62%),radial-gradient(900px 600px at 10% 110%,rgba(90,70,160,.22),transparent 60%),linear-gradient(180deg,#191a2b 0%,#121320 55%,#0f0f18 100%) fixed;color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:800;line-height:1.1;margin:0}a{color:var(--or)}code{font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 button,input,select{font:inherit}:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .px{font-family:Silkscreen,monospace;letter-spacing:.02em}
@@ -23,8 +23,8 @@ button,input,select{font:inherit}:focus-visible{outline:3px solid var(--or);outl
 <style>
 .app{display:grid;grid-template-columns:72px 248px minmax(0,1fr) 232px;min-height:100vh}
 .rail{background:var(--rail);display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 0;position:sticky;top:0;height:100vh}
-.srv{width:48px;height:48px;border-radius:16px;background:#F3A53D;display:grid;place-items:center;border:0;padding:6px}
-.srv svg{width:100%;height:auto}.dot{width:32px;height:2px;background:var(--line)}
+.srv{width:48px;height:48px;border-radius:16px;background:#F3A53D;display:grid;place-items:center;border:0;padding:5px 7px 7px;box-shadow:0 4px 14px rgba(243,165,61,.25)}
+.srv svg{width:100%;height:auto}.dot{width:32px;height:2px;background:var(--line);margin-top:2px}
 .side{background:var(--side);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
 .side header{padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800}
 .side header small{display:block;font-weight:500;color:var(--mute);font-size:13px}
@@ -32,14 +32,14 @@ button,input,select{font:inherit}:focus-visible{outline:3px solid var(--or);outl
 .cat{font-size:12px;font-weight:700;color:var(--mute);margin:14px 8px 4px}
 .ch{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:6px;color:var(--mute);text-decoration:none;font-weight:500;min-height:36px}
 .ch b{font-weight:400;opacity:.7;font-size:20px;line-height:1}
-.ch:hover{background:#35373c;color:var(--ink)}
-.ch[aria-current=page]{background:#404249;color:var(--ink)}
-.me{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#232428;font-size:14px}
+.ch:hover{background:#1f2133;color:var(--ink)}
+.ch[aria-current=page]{background:#262a40;color:var(--ink);box-shadow:inset 3px 0 0 var(--or)}
+.me{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#0f1019;font-size:14px}
 .av{width:32px;height:32px;border-radius:50%;background:var(--or);display:grid;place-items:center;font-weight:800;color:#1E1E28;flex:none;position:relative}
-.av i{position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;border:2.5px solid #232428;background:var(--mute)}
+.av i{position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;border:2.5px solid #0f1019;background:var(--mute)}
 .av i.on{background:var(--go)}
 .mainw{display:flex;flex-direction:column;min-height:100vh}
-.top{display:flex;align-items:center;gap:10px;padding:12px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--main);z-index:2}
+.top{display:flex;align-items:center;gap:10px;padding:12px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(18,19,32,.82);backdrop-filter:blur(10px);z-index:2}
 .top h1{font-size:17px}.top b{font-size:22px;color:var(--mute);font-weight:400}.top span{color:var(--mute);font-size:14px;border-left:1px solid var(--line);padding-left:10px}
 .mobile{display:none}
 .members{background:var(--side);padding:16px 12px;position:sticky;top:0;height:100vh;overflow:auto}
@@ -69,7 +69,7 @@ button,input,select{font:inherit}:focus-visible{outline:3px solid var(--or);outl
     <main id="view">
 
 <style>
-.ch-view{padding:24px clamp(16px,3vw,40px) 60px;max-width:1080px}
+.ch-view{padding:24px clamp(16px,3vw,40px) 60px;max-width:1160px;margin:0 auto}
 .msg{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;margin:0 0 26px}
 .msg .av{width:44px;height:44px;font-size:18px}
 .who{font-weight:700}.who em{font-style:normal;font-size:11px;background:#5865f2;color:#fff;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}
@@ -126,7 +126,7 @@ button,input,select{font:inherit}:focus-visible{outline:3px solid var(--or);outl
 .step::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:8px;background:var(--or);color:#1E1E28;font:800 17px/32px Rubik;text-align:center}
 .step h3{font-size:18px;margin-bottom:4px}
 .addr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-.addr code{background:#1e1f22;padding:10px 14px;border-radius:8px;font-size:17px;font-weight:600}
+.addr code{background:#0f1019;padding:10px 14px;border-radius:8px;font-size:17px;font-weight:600}
 .cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
 .opt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
 .opt.rec{border:2px solid var(--or)}.opt h3{font-size:17px}.opt small{display:inline-block;background:var(--or);color:#1E1E28;font-weight:700;border-radius:4px;padding:1px 6px;font-size:12px;margin-bottom:6px}
@@ -164,9 +164,9 @@ button,input,select{font:inherit}:focus-visible{outline:3px solid var(--or);outl
 <style>
 .form{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:10px;padding:20px;display:grid;gap:16px;max-width:640px}
 .f label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}.f label span{color:var(--bad)}
-.f input[type=text],.f input[type=email],.f select{width:100%;min-height:46px;padding:10px 12px;font-size:16px;border-radius:8px;border:1px solid var(--line);background:#1e1f22;color:var(--ink)}
+.f input[type=text],.f input[type=email],.f select{width:100%;min-height:46px;padding:10px 12px;font-size:16px;border-radius:8px;border:1px solid var(--line);background:#0f1019;color:var(--ink)}
 .f small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
-.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;font-weight:500;margin:0;cursor:pointer;background:#1e1f22}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;font-weight:500;margin:0;cursor:pointer;background:#0f1019}
 .seg input{accent-color:var(--or);width:18px;height:18px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px}.chk input{width:20px;height:20px;accent-color:var(--or);margin-top:2px}
 .note{border-radius:8px;padding:12px 14px;font-size:15px}.note.ok{background:rgba(35,165,90,.15);border:1px solid var(--go)}.note.err{background:rgba(242,63,67,.12);border:1px solid var(--bad)}
@@ -209,7 +209,7 @@ button,input,select{font:inherit}:focus-visible{outline:3px solid var(--or);outl
 .board h3{font-size:17px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}.board h3 small{font-weight:500;color:var(--mute);font-size:13px}
 .row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;font-size:15px}
 .row .rk{font:14px Silkscreen,monospace;color:var(--mute)}.row:first-of-type .rk{color:var(--or)}
-.bar{grid-column:2/4;height:6px;border-radius:3px;background:#1e1f22;overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
+.bar{grid-column:2/4;height:6px;border-radius:3px;background:#0f1019;overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
 .row b{font-weight:600}.row span{color:var(--mute);font-variant-numeric:tabular-nums}
 </style>
   <div class="msg"><div class="av">M</div><div><div class="who">MARCO <em>BOT</em><time id="lbTime">Dec 17</time></div><div>The same three boards as the holograms at the sky spawn.</div></div></div>
@@ -242,12 +242,12 @@ h2.sh{font-size:20px;margin:24px 0 10px}
 <!-- COMMUNITY -->
 <section class="ch-view" data-ch="community" hidden>
 <style>
-.mapbox{margin:20px 0 0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.mapbox img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;background:#1e1f22;image-rendering:pixelated}.mapbox figcaption{padding:10px 12px;font-size:14px;color:var(--mute)}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.shot{border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.shot .pic{aspect-ratio:16/10;display:grid;place-items:end start;padding:10px;color:#fff;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.6)}
-.shot p{margin:0;padding:10px 12px;font-size:14px;color:var(--mute)}
-.join{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:#1E1E28;color:#fff;border-radius:12px;padding:20px;margin-top:20px}
+.mapbox{margin:20px 0 0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.mapbox img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.mapbox figcaption{padding:10px 12px;font-size:14px;color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}@media(max-width:900px){.gal{grid-template-columns:minmax(0,1fr)}}
+.shot{border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.shot .pic{aspect-ratio:16/10;background-size:cover!important;background-position:center!important;display:grid;place-items:end start;padding:10px;color:#fff;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.shot p{margin:0;padding:10px 12px;font-size:14px;color:var(--mute);flex:1}
+.join{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#1e1f30,#2a1f1a);border:1px solid var(--line);color:#fff;border-radius:12px;padding:20px;margin-top:20px}
 .join h3{font-size:20px}.join p{margin:4px 0 0;color:#c4c8d4}
 </style>
   <div class="msg"><div class="av">M</div><div><div class="who">MARCO <em>BOT</em><time>Pinned</time></div><div>Builds from around the world. Post yours in the Discord, and the server votes on the community pick.</div></div></div>
@@ -272,7 +272,7 @@ h2.sh{font-size:20px;margin:24px 0 10px}
 
   <aside class="members" aria-label="Server status">
     <h4 id="memHead">SERVER</h4>
-    <div class="mem"><div class="av" style="background:#1E1E28;padding:5px"><svg style="width:100%;height:auto" viewBox="0 0 10 14" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="12" width="4.02" height="1.02" fill="#0A0A0E"/><rect x="5" y="12" width="4.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="1" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="1" width="2.02" height="1.02" fill="#FAFAFC"/><rect x="3" y="1" width="3.02" height="1.02" fill="#0A0A0E"/><rect x="6" y="1" width="2.02" height="1.02" fill="#FAFAFC"/><rect x="8" y="1" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="9" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="9" width="2.02" height="1.02" fill="#C4C8D4"/><rect x="3" y="9" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="5" y="9" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="6" y="9" width="2.02" height="1.02" fill="#C4C8D4"/><rect x="8" y="9" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="10" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="10" width="2.02" height="1.02" fill="#3a3b4a"/><rect x="3" y="10" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="5" y="10" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="6" y="10" width="2.02" height="1.02" fill="#3a3b4a"/><rect x="8" y="10" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="2" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="2" width="3.02" height="1.02" fill="#FAFAFC"/><rect x="4" y="2" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="5" y="2" width="3.02" height="1.02" fill="#FAFAFC"/><rect x="8" y="2" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="0" width="4.02" height="1.02" fill="#0A0A0E"/><rect x="5" y="0" width="4.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="7" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="7" width="2.02" height="1.02" fill="#C4C8D4"/><rect x="3" y="7" width="3.02" height="1.02" fill="#0A0A0E"/><rect x="6" y="7" width="2.02" height="1.02" fill="#C4C8D4"/><rect x="8" y="7" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="6" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="6" width="2.02" height="1.02" fill="#E4E6EE"/><rect x="3" y="6" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="4" y="6" width="1.02" height="1.02" fill="#2a2a36"/><rect x="5" y="6" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="6" y="6" width="2.02" height="1.02" fill="#E4E6EE"/><rect x="8" y="6" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="5" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="5" width="2.02" height="1.02" fill="#E4E6EE"/><rect x="3" y="5" width="1.02" height="1.02" fill="#2a2a36"/><rect x="4" y="5" width="1.02" height="1.02" fill="#3a3b4a"/><rect x="5" y="5" width="1.02" height="1.02" fill="#2a2a36"/><rect x="6" y="5" width="2.02" height="1.02" fill="#E4E6EE"/><rect x="8" y="5" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="8" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="8" width="2.02" height="1.02" fill="#C4C8D4"/><rect x="3" y="8" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="5" y="8" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="6" y="8" width="2.02" height="1.02" fill="#C4C8D4"/><rect x="8" y="8" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="11" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="11" width="2.02" height="1.02" fill="#2a2a36"/><rect x="3" y="11" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="5" y="11" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="6" y="11" width="2.02" height="1.02" fill="#2a2a36"/><rect x="8" y="11" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="4" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="4" width="2.02" height="1.02" fill="#E4E6EE"/><rect x="3" y="4" width="1.02" height="1.02" fill="#3a3b4a"/><rect x="4" y="4" width="1.02" height="1.02" fill="#F3A53D"/><rect x="5" y="4" width="1.02" height="1.02" fill="#3a3b4a"/><rect x="6" y="4" width="2.02" height="1.02" fill="#E4E6EE"/><rect x="8" y="4" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="3" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="3" width="2.02" height="1.02" fill="#FAFAFC"/><rect x="3" y="3" width="3.02" height="1.02" fill="#F3A53D"/><rect x="6" y="3" width="2.02" height="1.02" fill="#FAFAFC"/><rect x="8" y="3" width="1.02" height="1.02" fill="#0A0A0E"/></svg><i id="memDot"></i></div><div><b>MARCOCRAFT</b><br><span style="color:var(--mute);font-size:13px" id="memLine">Checking…</span></div></div>
+    <div class="mem"><div class="av" style="background:#F3A53D;border-radius:10px;padding:4px 5px 6px"><svg style="width:100%;height:auto" viewBox="0 0 10 14" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="12" width="4.02" height="1.02" fill="#0A0A0E"/><rect x="5" y="12" width="4.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="1" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="1" width="2.02" height="1.02" fill="#FAFAFC"/><rect x="3" y="1" width="3.02" height="1.02" fill="#0A0A0E"/><rect x="6" y="1" width="2.02" height="1.02" fill="#FAFAFC"/><rect x="8" y="1" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="9" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="9" width="2.02" height="1.02" fill="#C4C8D4"/><rect x="3" y="9" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="5" y="9" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="6" y="9" width="2.02" height="1.02" fill="#C4C8D4"/><rect x="8" y="9" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="10" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="10" width="2.02" height="1.02" fill="#3a3b4a"/><rect x="3" y="10" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="5" y="10" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="6" y="10" width="2.02" height="1.02" fill="#3a3b4a"/><rect x="8" y="10" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="2" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="2" width="3.02" height="1.02" fill="#FAFAFC"/><rect x="4" y="2" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="5" y="2" width="3.02" height="1.02" fill="#FAFAFC"/><rect x="8" y="2" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="0" width="4.02" height="1.02" fill="#0A0A0E"/><rect x="5" y="0" width="4.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="7" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="7" width="2.02" height="1.02" fill="#C4C8D4"/><rect x="3" y="7" width="3.02" height="1.02" fill="#0A0A0E"/><rect x="6" y="7" width="2.02" height="1.02" fill="#C4C8D4"/><rect x="8" y="7" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="6" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="6" width="2.02" height="1.02" fill="#E4E6EE"/><rect x="3" y="6" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="4" y="6" width="1.02" height="1.02" fill="#2a2a36"/><rect x="5" y="6" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="6" y="6" width="2.02" height="1.02" fill="#E4E6EE"/><rect x="8" y="6" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="5" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="5" width="2.02" height="1.02" fill="#E4E6EE"/><rect x="3" y="5" width="1.02" height="1.02" fill="#2a2a36"/><rect x="4" y="5" width="1.02" height="1.02" fill="#3a3b4a"/><rect x="5" y="5" width="1.02" height="1.02" fill="#2a2a36"/><rect x="6" y="5" width="2.02" height="1.02" fill="#E4E6EE"/><rect x="8" y="5" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="8" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="8" width="2.02" height="1.02" fill="#C4C8D4"/><rect x="3" y="8" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="5" y="8" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="6" y="8" width="2.02" height="1.02" fill="#C4C8D4"/><rect x="8" y="8" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="11" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="11" width="2.02" height="1.02" fill="#2a2a36"/><rect x="3" y="11" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="5" y="11" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="6" y="11" width="2.02" height="1.02" fill="#2a2a36"/><rect x="8" y="11" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="4" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="4" width="2.02" height="1.02" fill="#E4E6EE"/><rect x="3" y="4" width="1.02" height="1.02" fill="#3a3b4a"/><rect x="4" y="4" width="1.02" height="1.02" fill="#F3A53D"/><rect x="5" y="4" width="1.02" height="1.02" fill="#3a3b4a"/><rect x="6" y="4" width="2.02" height="1.02" fill="#E4E6EE"/><rect x="8" y="4" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="0" y="3" width="1.02" height="1.02" fill="#0A0A0E"/><rect x="1" y="3" width="2.02" height="1.02" fill="#FAFAFC"/><rect x="3" y="3" width="3.02" height="1.02" fill="#F3A53D"/><rect x="6" y="3" width="2.02" height="1.02" fill="#FAFAFC"/><rect x="8" y="3" width="1.02" height="1.02" fill="#0A0A0E"/></svg><i id="memDot"></i></div><div><b>MARCOCRAFT</b><br><span style="color:var(--mute);font-size:13px" id="memLine">Checking…</span></div></div>
     <h4 style="margin-top:18px">STAFF</h4>
     <div class="mem"><div class="av">C<i class="on"></i></div><div><b style="color:var(--or)">Carson</b><br><span style="color:var(--mute);font-size:13px">Owner</span></div></div>
     <h4 style="margin-top:18px">JOIN ADDRESS</h4>
