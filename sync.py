@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""MARCOCRAFT site sync: builds leaderboards.json (+ a map image every few days)
-from the server files and pushes them to the GitHub Pages repo.
+"""MARCOCRAFT site sync: builds leaderboards.json from the server files
+and pushes it to the GitHub Pages repo. Leaderboards only (no map), tiny and safe.
 Runs from cron on CT 100. Only READS server files; only WRITES inside the site repo."""
 import json, re, subprocess, sys, time
 from pathlib import Path
@@ -9,10 +9,7 @@ SERVER = Path("/var/opt/minecraft/crafty/crafty-4/servers/42f7fb16-fae3-4946-b84
 SITE = Path("/opt/marcocraft-sync/site")
 STATS = SERVER / "world/players/stats"
 ESS = SERVER / "plugins/Essentials/userdata"
-TILES = SERVER / "plugins/squaremap/web/tiles/minecraft_overworld/0"   # zoom 0 = most zoomed out
 TOP = 5
-MAP_EVERY = 3 * 24 * 3600      # rebuild the map every 3 days
-MAP_MAX = 1600                 # map width/height cap in px
 HIDE = set()                   # names to keep off the boards, e.g. {"SomeAlt"}
 
 
@@ -66,32 +63,6 @@ def top(values, nm, rnd):
     return rows[:TOP]
 
 
-def build_map(out):
-    from PIL import Image
-    tiles = []
-    for f in TILES.glob("*.png"):
-        m = re.fullmatch(r"(-?\d+)_(-?\d+)\.png", f.name)
-        if m:
-            tiles.append((int(m[1]), int(m[2]), f))
-    if not tiles:
-        log("map: no tiles in", TILES)
-        return False
-    x0, x1 = min(t[0] for t in tiles), max(t[0] for t in tiles)
-    z0, z1 = min(t[1] for t in tiles), max(t[1] for t in tiles)
-    size = Image.open(tiles[0][2]).size[0]
-    img = Image.new("RGB", ((x1 - x0 + 1) * size, (z1 - z0 + 1) * size), (30, 31, 34))
-    for x, z, f in tiles:
-        try:
-            t = Image.open(f).convert("RGBA")
-        except Exception:
-            continue
-        img.paste(t, ((x - x0) * size, (z - z0) * size), t)
-    img.thumbnail((MAP_MAX, MAP_MAX))
-    img.save(out, quality=82)
-    log("map: built", img.size, "from", len(tiles), "tiles")
-    return True
-
-
 def main():
     r = git("pull", "--rebase", "--autostash", "-q")
     if r.returncode:
@@ -114,24 +85,14 @@ def main():
     except Exception:
         pass
     now = int(time.time())
-    data = {"updated": now if old.get("boards") != boards else old.get("updated", now),
-            "map": old.get("map")}
-
-    mp = SITE / "map.jpg"
-    if not mp.exists() or now - (old.get("map") or 0) > MAP_EVERY:
-        try:
-            if build_map(mp):
-                data["map"] = now
-        except Exception as e:
-            log("map failed:", e)
-    data["boards"] = boards
+    data = {"updated": now if old.get("boards") != boards else old.get("updated", now), "boards": boards}
 
     lb.write_text(json.dumps(data, indent=1))
-    git("add", "leaderboards.json", "map.jpg")
+    git("add", "leaderboards.json")
     if git("diff", "--cached", "--quiet").returncode == 0:
         log("no changes")
         return 0
-    git("commit", "-qm", "Sync leaderboards" + (" + map" if data["map"] == now else ""))
+    git("commit", "-qm", "Sync leaderboards")
     r = git("push", "-q")
     log("pushed" if r.returncode == 0 else "push failed: " + r.stderr.strip())
     return r.returncode
