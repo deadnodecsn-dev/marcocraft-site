@@ -242,7 +242,7 @@ h2.sh{font-size:20px;margin:24px 0 10px}
 <!-- COMMUNITY -->
 <section class="ch-view" data-ch="community" hidden>
 <style>
-.mapbox{margin:0 0 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.mapbox img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;background:#1e1f22;image-rendering:pixelated}.mapbox figcaption{padding:10px 12px;font-size:14px;color:var(--mute)}
+.mapbox{margin:20px 0 0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.mapbox img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;background:#1e1f22;image-rendering:pixelated}.mapbox figcaption{padding:10px 12px;font-size:14px;color:var(--mute)}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .shot{border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .shot .pic{aspect-ratio:16/10;display:grid;place-items:end start;padding:10px;color:#fff;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.6)}
@@ -251,9 +251,9 @@ h2.sh{font-size:20px;margin:24px 0 10px}
 .join h3{font-size:20px}.join p{margin:4px 0 0;color:#c4c8d4}
 </style>
   <div class="msg"><div class="av">M</div><div><div class="who">MARCO <em>BOT</em><time>Pinned</time></div><div>Builds from around the world. Post yours in the Discord, and the server votes on the community pick.</div></div></div>
-  <figure class="mapbox" id="mapBox" hidden><img id="mapImg" alt="Map of the MARCOCRAFT overworld"><figcaption id="mapNote">Overworld map</figcaption></figure>
   <div class="gal" id="gal"></div>
   <p class="sample">The community pick changes whenever there's a new vote.</p>
+  <figure class="mapbox" id="mapBox" hidden><img id="mapImg" alt="Map of the MARCOCRAFT overworld"><figcaption id="mapNote">The overworld around spawn, from the server map. Updated Dec 17, 2026.</figcaption></figure>
   <div class="join"><div><h3>Hang out on the Discord</h3><p>Events, build showcases, help with the modpack and #feedback.</p></div><a class="btn" id="dcBtn" href="#how-to-join">Join the Discord</a></div>
 </section>
 
@@ -338,16 +338,15 @@ function renderBoards(list) {
   }).join("");
 }
 renderBoards(BOARDS);
+// world map screenshot (map.jpg in the repo); swap the file to update it
+$("mapImg").onload = () => { $("mapBox").hidden = false; };
+$("mapImg").src = "map.jpg";
 const ago = t => { const m = Math.round((Date.now() / 1000 - t) / 60); return m < 2 ? "just now" : m < 60 ? m + " min ago" : m < 2880 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
 fetch("leaderboards.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
   if (Array.isArray(d.boards) && d.boards.length) {
     renderBoards(d.boards);
     $("lbNote").textContent = "Live from the server. Updates every 15 minutes, last change " + ago(d.updated) + ".";
     $("lbTime").textContent = "Live";
-  }
-  if (d.map) {
-    $("mapImg").src = "map.jpg?v=" + d.map;
-    $("mapImg").onload = () => { $("mapBox").hidden = false; $("mapNote").textContent = "Overworld map, updated " + ago(d.map) + "."; };
   }
 }).catch(() => {});
 $("npcs").innerHTML = NPCS.map(([n, d, c]) => `<div class="npc"><div class="av" style="background:${c}">${n[0]}</div><div><b>${esc(n)}</b><span>${esc(d)}</span></div></div>`).join("");
