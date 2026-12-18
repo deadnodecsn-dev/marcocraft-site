@@ -218,9 +218,9 @@ button,input,select{font:inherit}:focus-visible{outline:3px solid var(--or);outl
 .bar{grid-column:2/4;height:6px;border-radius:3px;background:#1e1f22;overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
 .row b{font-weight:600}.row span{color:var(--mute);font-variant-numeric:tabular-nums}
 </style>
-  <div class="msg"><div class="av">M</div><div><div class="who">MARCO <em>BOT</em><time>Updated by Carson</time></div><div>The same three boards as the holograms at the sky spawn.</div></div></div>
+  <div class="msg"><div class="av">M</div><div><div class="who">MARCO <em>BOT</em><time>Dec 17</time></div><div>The same three boards as the holograms at the sky spawn.</div></div></div>
   <div class="boards" id="boards"></div>
-  <p class="sample">Sample numbers for the draft. Carson pastes in the real top 5 from the server.</p>
+  <p class="sample">Snapshot from the spawn leaderboards, Dec 17. These go live once the server sync is set up.</p>
 </section>
 
 <!-- FEATURES -->
@@ -257,7 +257,7 @@ h2.sh{font-size:20px;margin:24px 0 10px}
 </style>
   <div class="msg"><div class="av">M</div><div><div class="who">MARCO <em>BOT</em><time>Pinned</time></div><div>Builds from around the world. Post yours in the Discord to get featured here.</div></div></div>
   <div class="gal" id="gal"></div>
-  <p class="sample">Placeholder cards for the draft. Swap in real screenshots from the server.</p>
+  <p class="sample">More screenshots coming soon. Send yours in the Discord.</p>
   <div class="join"><div><h3>Hang out on the Discord</h3><p>Events, build showcases, help with the modpack and #feedback.</p></div><a class="btn" id="dcBtn" href="#how-to-join">Join the Discord</a></div>
 </section>
 
@@ -288,8 +288,8 @@ h2.sh{font-size:20px;margin:24px 0 10px}
 {
 // ====== EDIT THESE ======
 const CONFIG = {
-  applyEmail: "391d452b4ab4a2c64ea92c8875458b5c", // FormSubmit alias
-  discordInvite: "https://discord.gg/UvBj4mYTM",      
+  applyEmail: "391d452b4ab4a2c64ea92c8875458b5c", // FormSubmit alias (forwards to Carson's email)
+  discordInvite: "https://discord.gg/UvBj4mYTM",
   serverAddress: "wap-wes.tun.ply.gg"
 };
 const RULES = [
@@ -301,12 +301,18 @@ const RULES = [
   ["Have fun","If something's broken, tell Carson or post in #feedback."]
 ];
 const BOARDS = [
-  {t:"Richest players",u:"coins",rows:[["Carson",48200],["NateGage",31650],["Jordan",19800],["Player4",9200],["Player5",4100]]},
-  {t:"Most hours played",u:"hours",rows:[["NateGage",212],["Carson",187],["Jordan",96],["Player4",61],["Player5",22]]},
-  {t:"Most blocks mined",u:"blocks",rows:[["Carson",182400],["NateGage",140900],["Jordan",77300],["Player4",30100],["Player5",11800]]}
+  // snapshot from the spawn holograms (Dec 17, 2026) until the live sync is set up
+  {t:"Richest players",u:"money",rows:[["NateGage",32840],["jordangamer531",12200],["_Phant0m0_",6780],["smellie01",67],["JIT_IS_TRIPPIN",0]]},
+  {t:"Most playtime",u:"hours",rows:[["NateGage",467],["_Phant0m0_",146],["ENGAGEMC",99],["smellie01",81],["jordangamer531",24]]},
+  {t:"Most blocks mined",u:"blocks",rows:[["NateGage",172610],["_Phant0m0_",48500],["smellie01",26040],["jordangamer531",11690],["JIT_IS_TRIPPIN",1130]]}
 ];
 const NPCS = [["Keeper","Opens your Ender Chest","#8e44ad"],["Guide","Shows the server rules","#e1b12c"],["Wanderer","Drops you down to the world","#3aa0d8"],["Explorer","Random teleport into the wild","#2ecc71"],["Homekeeper","Takes you to your /home","#e056a0"],["Trash Man","A trash can for junk","#7f8c8d"]];
-const SHOTS = [["The sky spawn","Where everyone lands","linear-gradient(180deg,#24305e,#e07b39)"],["River bridge","Spruce and dark oak over the ravine","linear-gradient(180deg,#5d9cec,#3c7a3a)"],["Shulker farm","Out in the End","linear-gradient(180deg,#1b1030,#b38cd9)"],["Your build here","Post it in the Discord","linear-gradient(180deg,#2b2d31,#F3A53D)"]];
+const SHOTS = [
+  // [title, caption, fallback colour, image file in the repo (optional)]
+  ["The sky spawn","Leaderboards in the marble hall","linear-gradient(180deg,#24305e,#e07b39)","sky-spawn.jpg"],
+  ["Shulker farm","Out in the End","linear-gradient(180deg,#1b1030,#b38cd9)",""],
+  ["Your build here","Post it in the Discord to get featured","linear-gradient(180deg,#2b2d31,#F3A53D)",""]
+];
 const LOG = [
   ["Plugin update","Dec 15, 2026",["Bedrock players on the newest app (26.70) can join again","Updated Geyser, ViaVersion, EssentialsX and CoreProtect"]],
   ["World border + Nether roof","Dec 1, 2026",["World border: 10,000 blocks out in the Overworld, 1,250 in the Nether, 4,000 in the End","Bedrock players can use the Nether roof, and everyone can break back down through the bedrock"]],
@@ -329,11 +335,12 @@ $("mob").innerHTML = flat.map(([id]) => `<a href="#${id}" data-go="${id}"># ${id
 $("rulesList").innerHTML = RULES.map(([b, s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join("");
 $("boards").innerHTML = BOARDS.map(b => {
   const max = b.rows[0][1] || 1;
-  return `<div class="board"><h3>${esc(b.t)}<small>${esc(b.u)}</small></h3>` + b.rows.map(([n, v], i) =>
-    `<div class="row"><span class="rk">#${i + 1}</span><b>${esc(n)}</b><span>${Number(v).toLocaleString()}</span><div class="bar"><i style="width:${Math.round(v / max * 100)}%"></i></div></div>`).join("") + `</div>`;
+  const fmt = v => (b.u === "money" ? "$" : "") + (v >= 1000 ? (v / 1000).toFixed(v >= 100000 ? 1 : 2).replace(/\.?0+$/, "") + "k" : Number(v).toLocaleString()) + (b.u === "hours" ? "h" : "");
+  return `<div class="board"><h3>${esc(b.t)}</h3>` + b.rows.map(([n, v], i) =>
+    `<div class="row"><span class="rk">#${i + 1}</span><b>${esc(n)}</b><span>${fmt(v)}</span><div class="bar"><i style="width:${Math.round(v / max * 100)}%"></i></div></div>`).join("") + `</div>`;
 }).join("");
 $("npcs").innerHTML = NPCS.map(([n, d, c]) => `<div class="npc"><div class="av" style="background:${c}">${n[0]}</div><div><b>${esc(n)}</b><span>${esc(d)}</span></div></div>`).join("");
-$("gal").innerHTML = SHOTS.map(([t, d, g]) => `<div class="shot"><div class="pic" style="background:${g}">${esc(t)}</div><p>${esc(d)}</p></div>`).join("");
+$("gal").innerHTML = SHOTS.map(([t, d, g, img]) => `<div class="shot"><div class="pic" style="background:${img ? `url('${esc(img)}') center/cover, ${g}` : g}">${esc(t)}</div><p>${esc(d)}</p></div>`).join("");
 $("log").innerHTML = LOG.map(([t, d, items]) => `<div class="msg"><div class="av">M</div><div><div class="who">MARCO <em>BOT</em><time>${esc(d)}</time></div><div class="embed"><h3>${esc(t)}<small>${esc(d)}</small></h3><ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div></div></div>`).join("");
 if (CONFIG.discordInvite) $("dcBtn").href = CONFIG.discordInvite;
 
