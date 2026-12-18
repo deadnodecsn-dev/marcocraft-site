@@ -1,0 +1,83 @@
+{
+ "updated": 1797559715,
+ "boards": [
+  {
+   "t": "Richest players",
+   "u": "money",
+   "rows": [
+    [
+     "NateGage",
+     32838.0
+    ],
+    [
+     "jordangamer531",
+     12200.0
+    ],
+    [
+     "_PhantOmO_",
+     6780.75
+    ],
+    [
+     "smellie01",
+     67.0
+    ],
+    [
+     "Maninblack2172",
+     0.0
+    ]
+   ]
+  },
+  {
+   "t": "Most playtime",
+   "u": "hours",
+   "rows": [
+    [
+     "NateGage",
+     467
+    ],
+    [
+     "_PhantOmO_",
+     146
+    ],
+    [
+     "ENGAGEMC",
+     99
+    ],
+    [
+     "smellie01",
+     81
+    ],
+    [
+     "jordangamer531",
+     24
+    ]
+   ]
+  },
+  {
+   "t": "Most blocks mined",
+   "u": "blocks",
+   "rows": [
+    [
+     "NateGage",
+     172614
+    ],
+    [
+     "_PhantOmO_",
+     48504
+    ],
+    [
+     "smellie01",
+     26039
+    ],
+    [
+     "jordangamer531",
+     11686
+    ],
+    [
+     "JIT_IS_TRIPPIN",
+     1134
+    ]
+   ]
+  }
+ ]
+}
